@@ -376,7 +376,7 @@ const RAW: Muscle[] = [
   },
   {
     id: "transverse_abdominis",
-    name: "Transverse abdominis",
+    name: "Transversus abdominis",
     region: "trunk_core",
     whatItDoes: "The deep corset of the core that stabilizes the trunk before you move.",
     whenTight: "Goes quiet with prolonged sitting — the weak half of lower-crossed.",
