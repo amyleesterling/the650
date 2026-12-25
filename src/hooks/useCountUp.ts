@@ -28,18 +28,19 @@ export function useCountUp(target: number, duration = 1100): number {
     const tick = (now: number) => {
       if (start === null) start = now;
       const t = Math.min(1, (now - start) / duration);
-      setValue(Math.round(from + delta * easeOut(t)));
+      const next = Math.round(from + delta * easeOut(t));
+      // Remember what is on screen, so an interrupted count resumes from the
+      // displayed value instead of jumping to the abandoned target.
+      fromRef.current = next;
+      setValue(next);
       if (t < 1) {
         rafRef.current = requestAnimationFrame(tick);
-      } else {
-        fromRef.current = target;
       }
     };
 
     rafRef.current = requestAnimationFrame(tick);
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      fromRef.current = target;
     };
   }, [target, duration, reduced]);
 
