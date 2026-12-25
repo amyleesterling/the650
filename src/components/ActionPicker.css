@@ -47,3 +47,10 @@
 .picker__chip.is-active .picker__star {
   color: var(--accent-ink);
 }
+
+/* Touch devices: the chips are ~33px tall by default; give them a 44px target. */
+@media (pointer: coarse) {
+  .picker__chip {
+    min-height: 44px;
+  }
+}
