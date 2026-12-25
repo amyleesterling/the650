@@ -26,12 +26,23 @@ function ScrollReset() {
 export default function App() {
   return (
     <>
-      <a className="skip-link" href="#main">
+      {/* Under HashRouter a native "#main" jump is read as the route "/main"
+          (falls through to "*" and lands on Home), so move focus by hand. */}
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          const main = document.getElementById("main");
+          main?.focus();
+          main?.scrollIntoView();
+        }}
+      >
         Skip to content
       </a>
       <ScrollReset />
       <NavBar />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomeView />} />
           <Route path="/muscles" element={<MuscleBrowseView />} />
