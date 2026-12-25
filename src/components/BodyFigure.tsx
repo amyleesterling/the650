@@ -109,7 +109,10 @@ export default function BodyFigure({
     <svg
       className={`figure ${className}`}
       viewBox="0 0 400 800"
-      role="img"
+      // role="img" makes every descendant presentational, which hides the
+      // focusable muscle buttons from assistive tech — use a group when the
+      // figure is interactive.
+      role={onSelect ? "group" : "img"}
       aria-label="A stylized human figure with muscles that light up when engaged."
       preserveAspectRatio="xMidYMid meet"
     >
