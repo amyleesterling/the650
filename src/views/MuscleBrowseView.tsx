@@ -18,7 +18,7 @@ export default function MuscleBrowseView() {
     region,
     items: muscles
       .filter((m) => m.region === region)
-      .sort((a, b) => Number(b.featured) - Number(a.featured)),
+      .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))),
   })).filter((g) => g.items.length > 0);
 
   return (
