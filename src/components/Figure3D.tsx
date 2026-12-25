@@ -41,6 +41,11 @@ export default function Figure3D() {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.domElement.setAttribute("role", "img");
+    renderer.domElement.setAttribute(
+      "aria-label",
+      "Rotatable 3D figure showing every muscle in the dataset.",
+    );
     mount.appendChild(renderer.domElement);
 
     // ---- lighting: cool key + fill so the violet reads without looking flat
@@ -167,6 +172,15 @@ export default function Figure3D() {
     let hoveredMesh: THREE.Mesh | null = null;
 
     function onPointerMove(e: PointerEvent) {
+      // Once a scanned model replaces the capsules they are hidden, but the
+      // raycaster ignores visibility — don't name muscles nobody can see.
+      if (!muscleGroup.visible) {
+        if (hoveredMesh) {
+          hoveredMesh = null;
+          setHover(null);
+        }
+        return;
+      }
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -198,6 +212,7 @@ export default function Figure3D() {
     function resize() {
       const w = mount!.clientWidth;
       const h = mount!.clientHeight;
+      if (w === 0 || h === 0) return; // hidden/collapsed: avoid a NaN aspect
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
