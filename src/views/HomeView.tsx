@@ -42,7 +42,16 @@ export default function HomeView() {
 
       {/* ---- the instrument ------------------------------------------- */}
       <section className="home__stage container" aria-label="The Hidden Effort visualization">
-        <ActionPicker actions={actions} activeId={activeId} onPick={setActiveId} />
+        <ActionPicker
+          actions={actions}
+          activeId={activeId}
+          onPick={(id) => {
+            setActiveId(id);
+            // A muscle tapped on the figure stays "focused"; drop it so it is
+            // not left lit under an action that does not recruit it.
+            setHovered(null);
+          }}
+        />
 
         <div className="home__panel">
           <div className="home__figurewrap">
