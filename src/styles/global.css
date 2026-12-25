@@ -53,6 +53,8 @@ h4 {
   letter-spacing: -0.01em;
   margin: 0 0 var(--space-4);
   text-wrap: balance;
+  /* Long single words ("Sternocleidomastoid") must not overflow at 320px. */
+  overflow-wrap: break-word;
 }
 
 p {
@@ -126,6 +128,19 @@ button {
   max-width: var(--content-max);
   margin-inline: auto;
   padding-inline: clamp(var(--space-4), 4vw, var(--space-7));
+}
+/* viewport-fit=cover: keep content clear of the notch in landscape. */
+@supports (padding: max(0px)) {
+  .container {
+    padding-left: max(
+      clamp(var(--space-4), 4vw, var(--space-7)),
+      env(safe-area-inset-left, 0px)
+    );
+    padding-right: max(
+      clamp(var(--space-4), 4vw, var(--space-7)),
+      env(safe-area-inset-right, 0px)
+    );
+  }
 }
 
 /* A gentle first-appearance for content blocks. */
