@@ -81,6 +81,11 @@
   background: none;
   border: 0;
   padding: var(--space-2);
+  /* 44px minimum touch target (the bars alone are 24x16). */
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
 }
 
 .nav__bars {
@@ -138,13 +143,20 @@
     overflow: hidden;
     opacity: 0;
     pointer-events: none;
+    /* Keep the collapsed links out of the tab order and the a11y tree. */
+    visibility: hidden;
     transition: max-height var(--dur-base) var(--ease-settle),
-      opacity var(--dur-base) var(--ease-soft);
+      opacity var(--dur-base) var(--ease-soft),
+      visibility 0s linear var(--dur-base);
   }
   .nav__links.is-open {
     max-height: 60vh;
     opacity: 1;
     pointer-events: auto;
+    visibility: visible;
+    transition: max-height var(--dur-base) var(--ease-settle),
+      opacity var(--dur-base) var(--ease-soft),
+      visibility 0s;
   }
   .nav__link {
     padding: var(--space-3) 0;
@@ -153,5 +165,13 @@
   }
   .nav__link::after {
     display: none;
+  }
+}
+
+/* Landscape phones: 60vh is shorter than the five links, so let the open menu
+ * scroll instead of clipping the last ones. */
+@media (max-width: 760px) and (max-height: 480px) {
+  .nav__links.is-open {
+    overflow-y: auto;
   }
 }
